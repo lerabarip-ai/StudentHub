@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="StudentHub helps students organize courses, assignments, study sessions and academic goals." />
+  <title>StudentHub — Your academic space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" aria-label="StudentHub home"><span class="brand-mark">S</span><span>student<span class="brand-light">hub</span></span></a>
+    <div class="workspace-label">WORKSPACE</div>
+    <nav>
+      <button class="nav-link active" data-view="dashboard"><span>▦</span> Dashboard</button>
+      <button class="nav-link" data-view="courses"><span>▤</span> My courses</button>
+      <button class="nav-link" data-view="assignments"><span>☷</span> Assignments <b class="nav-count" id="assignmentCount">0</b></button>
+      <button class="nav-link" data-view="timetable"><span>◷</span> Study planner</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="tip-card"><div class="tip-icon">✦</div><strong>Small steps add up.</strong><p>Stay consistent. Your future self will thank you.</p></div>
+      <div class="profile"><div class="avatar">S</div><div><strong>My workspace</strong><small>Student account</small></div><span class="more">···</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu" id="menuToggle" aria-label="Open menu">☰</button>
+      <div class="breadcrumb">Workspace <span>/</span> <strong id="pageName">Dashboard</strong></div>
+      <div class="top-actions"><span class="today" id="todayLabel"></span><button class="icon-button" id="themeToggle" aria-label="Toggle theme">◐</button></div>
+    </header>
+
+    <section class="page active-page" id="dashboardView">
+      <div class="welcome-row"><div><div class="eyebrow">YOUR ACADEMIC SPACE</div><h1>Good day. <span class="wave">✦</span></h1><p class="muted">A little progress every day goes a long way.</p></div><button class="primary-button" id="quickAdd">＋ Add assignment</button></div>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>Active courses</span><span class="stat-icon lavender">▤</span></div><strong id="courseStat">0</strong><small>Courses you're taking</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Pending tasks</span><span class="stat-icon peach">☷</span></div><strong id="pendingStat">0</strong><small>Assignments to complete</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Completed</span><span class="stat-icon mint">✓</span></div><strong id="completedStat">0</strong><small>Tasks you've finished</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Completion rate</span><span class="stat-icon blue">↗</span></div><strong id="rateStat">0%</strong><small>Keep your momentum</small></article>
+      </div>
+      <div class="content-grid">
+        <section class="panel assignments-panel"><div class="panel-heading"><div><h2>Upcoming assignments</h2><p>Stay ahead of your deadlines.</p></div><button class="text-button" data-go="assignments">View all →</button></div><div id="upcomingList" class="task-list"></div></section>
+        <section class="panel focus-panel"><div class="panel-heading"><div><h2>Your focus</h2><p>A quick look at your study goals.</p></div><span class="sparkle">✦</span></div><div class="focus-ring" id="focusRing"><div><strong id="focusPercent">0%</strong><small>completed</small></div></div><p class="focus-caption" id="focusCaption">Add your first task to get started.</p><div class="focus-legend"><span><i class="dot purple"></i> Completed</span><span><i class="dot pale"></i> Remaining</span></div></section>
+      </div>
+      <section class="panel courses-preview"><div class="panel-heading"><div><h2>Your courses</h2><p>Keep your learning organized.</p></div><button class="text-button" data-go="courses">Manage courses →</button></div><div class="course-grid" id="coursePreview"></div></section>
+    </section>
+
+    <section class="page" id="coursesView"><div class="page-title-row"><div><div class="eyebrow">LEARNING SPACE</div><h1>My courses</h1><p class="muted">Keep all your subjects in one place.</p></div><button class="primary-button" id="addCourse">＋ Add course</button></div><div class="course-grid full" id="allCourses"></div></section>
+
+    <section class="page" id="assignmentsView"><div class="page-title-row"><div><div class="eyebrow">STAY ON TRACK</div><h1>Assignments</h1><p class="muted">Know what's due and what you've already completed.</p></div><button class="primary-button" id="addAssignment">＋ Add assignment</button></div><div class="panel"><div class="filter-row"><div class="filter-tabs"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="pending">Pending</button><button class="filter" data-filter="completed">Completed</button></div><span class="muted small" id="taskSummary"></span></div><div id="allTasks" class="task-list"></div></div></section>
+
+    <section class="page" id="timetableView"><div class="eyebrow">MAKE TIME FOR WHAT MATTERS</div><h1>Study planner</h1><p class="muted">A simple weekly rhythm to help you stay consistent.</p><div class="panel planner-panel"><div class="planner-head"><div><h2>This week's plan</h2><p>Use these blocks as a starting point. Adjust them to fit your week.</p></div><span class="planner-badge">WEEKLY ROUTINE</span></div><div class="week-grid" id="weekGrid"></div></div></section>
+
+    <footer>Made for students, one step at a time. <span>StudentHub <b>•</b> Open source</span></footer>
+  </main>
+
+  <dialog id="itemDialog">
+    <form method="dialog" id="itemForm">
+      <div class="dialog-head"><div><div class="eyebrow" id="dialogEyebrow">NEW ITEM</div><h2 id="dialogTitle">Add assignment</h2></div><button class="close-button" value="cancel" aria-label="Close">×</button></div>
+      <div id="assignmentFields">
+        <label>Assignment title<input id="taskTitle" maxlength="70" placeholder="e.g. Complete Java practical" required /></label>
+        <div class="form-row"><label>Course<input id="taskCourse" maxlength="40" placeholder="e.g. Programming" required /></label><label>Due date<input id="taskDue" type="date" required /></label></div>
+      </div>
+      <div id="courseFields" hidden><label>Course name<input id="courseName" maxlength="40" placeholder="e.g. Software Engineering" required /></label><label>Short description<input id="courseDescription" maxlength="90" placeholder="What are you learning?" /></label></div>
+      <p class="form-error" id="formError" role="alert"></p>
+      <div class="dialog-actions"><button class="secondary-button" value="cancel">Cancel</button><button class="primary-button" id="saveItem" value="default">Save</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
